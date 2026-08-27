@@ -17,6 +17,7 @@ import {
   getMetaProps,
   shouldDotAccess,
   deepHasKey,
+  escapeStringLiteral,
 } from "../../utilities";
 
 import { ErrorComponent } from "./error";
@@ -79,7 +80,7 @@ export const renderer = ({
                   "SelectProps",
                 )} } =
                 useSelect({
-                    resource: "${field.resource.name}",
+                    resource: ${escapeStringLiteral(field.resource.name)},
                     ${getOptionLabel(field)}
                     ${getMetaProps(
                       field?.resource?.identifier ?? field?.resource?.name,
@@ -100,9 +101,11 @@ export const renderer = ({
 
       const name = field.accessor
         ? field.multiple
-          ? `"${field.key}"`
-          : `["${field.key}", "${field.accessor}"]`
-        : `"${field.key}"`;
+          ? escapeStringLiteral(field.key)
+          : `[${escapeStringLiteral(field.key)}, ${escapeStringLiteral(
+              `${field.accessor}`,
+            )}]`
+        : escapeStringLiteral(field.key);
 
       let valueProps = "";
       let valueEvent = "";
@@ -111,7 +114,9 @@ export const renderer = ({
         const canDot = shouldDotAccess(`${field.accessor}`);
         valueEvent = `getValueFromEvent={(selected: string[]) => {
                     return selected?.map((item) => ({ ${
-                      canDot ? field.accessor : `["${field.accessor}"]`
+                      canDot
+                        ? field.accessor
+                        : `[${escapeStringLiteral(`${field.accessor}`)}]`
                     }: item }));
                 }}`;
         valueProps = `getValueProps={(value: any[]) => {
@@ -172,8 +177,10 @@ export const renderer = ({
                       field,
                       i18n,
                     })}
-                    name={["${field.key}"${
-                      field.accessor ? `, "${field.accessor}"` : ""
+                    name={[${escapeStringLiteral(field.key)}${
+                      field.accessor
+                        ? `, ${escapeStringLiteral(`${field.accessor}`)}`
+                        : ""
                     }]}
                     rules={[
                         {
@@ -218,7 +225,7 @@ export const renderer = ({
                   i18n,
                 })}>
                     <Form.Item
-                        name="${field.key}"
+                        name={${escapeStringLiteral(field.key)}}
                         ${valueProps}
                         getValueFromEvent={getValueFromEvent}
                         noStyle
@@ -260,8 +267,10 @@ export const renderer = ({
                       i18n,
                     })}
                     valuePropName="checked"
-                    name={["${field.key}"${
-                      field.accessor ? `, "${field.accessor}"` : ""
+                    name={[${escapeStringLiteral(field.key)}${
+                      field.accessor
+                        ? `, ${escapeStringLiteral(`${field.accessor}`)}`
+                        : ""
                     }]}
                     rules={[
                         {
@@ -291,8 +300,10 @@ export const renderer = ({
                       field,
                       i18n,
                     })}
-                    name={["${field.key}"${
-                      field.accessor ? `, "${field.accessor}"` : ""
+                    name={[${escapeStringLiteral(field.key)}${
+                      field.accessor
+                        ? `, ${escapeStringLiteral(`${field.accessor}`)}`
+                        : ""
                     }]}
                     rules={[
                         {
@@ -317,7 +328,7 @@ export const renderer = ({
                   field,
                   i18n,
                 })}
-                name="${field.key}"
+                name={${escapeStringLiteral(field.key)}}
                 rules={[
                     {
                         required: true,

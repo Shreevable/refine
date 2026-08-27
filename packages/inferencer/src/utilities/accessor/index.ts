@@ -1,10 +1,22 @@
 import type { InferField } from "../../types";
+import { escapeStringLiteral } from "../escape-string-literal";
+import { isSafeFieldKey } from "../is-safe-field-key";
 
 const dotAccessableRegex = /^[a-zA-Z_$][a-zA-Z_$0-9]*$/;
 
 export const shouldDotAccess = (property: string) => {
   return dotAccessableRegex.test(property);
 };
+
+// Falls back to bracket access for any property that isn't a bare identifier.
+// The property still originates from API response data, so it's escaped as a
+// real JS string literal rather than spliced in raw. See GHSA-r9jx-g8gh-4v7g.
+function bracketAccess(property: string) {
+  if (!isSafeFieldKey(property)) {
+    return "";
+  }
+  return `[${escapeStringLiteral(property)}]`;
+}
 
 function accessorSingle(variableName: string, key?: string, accessor?: string) {
   let base = `${variableName}`;
@@ -14,7 +26,7 @@ function accessorSingle(variableName: string, key?: string, accessor?: string) {
     if (shouldDotAccess(key)) {
       base += key;
     } else {
-      base += `['${key}']`;
+      base += bracketAccess(key);
     }
   }
 
@@ -23,7 +35,7 @@ function accessorSingle(variableName: string, key?: string, accessor?: string) {
     if (shouldDotAccess(accessor)) {
       base += accessor;
     } else {
-      base += `['${accessor}']`;
+      base += bracketAccess(accessor);
     }
   }
 
@@ -56,6 +68,17 @@ export const accessor = (
   return accessorSingle(variable, key, accessor);
 };
 
+// Builds a dot-path expression (e.g. `variable.key.accessor`) for contexts that
+// don't support bracket notation. Falls back to bracket access (escaped, see
+// `bracketAccess` above) for any segment that isn't a bare identifier, instead
+// of blindly concatenating attacker-controlled data. See GHSA-r9jx-g8gh-4v7g.
+function appendDotSegment(base: string, segment: string) {
+  if (shouldDotAccess(segment)) {
+    return `${base}.${segment}`;
+  }
+  return `${base}${bracketAccess(segment)}`;
+}
+
 export const dotAccessor = (
   variable: string,
   key?: string,
@@ -64,14 +87,14 @@ export const dotAccessor = (
   let str = variable;
 
   if (key) {
-    str += `.${key}`;
+    str = appendDotSegment(str, key);
   }
 
   if (accessor) {
     if (Array.isArray(accessor)) {
-      str += `.${accessor[0]}`;
+      str = appendDotSegment(str, accessor[0]);
     } else {
-      str += `.${accessor}`;
+      str = appendDotSegment(str, accessor);
     }
   }
 
@@ -80,8 +103,10 @@ export const dotAccessor = (
 
 export const getAccessorKey = (field: InferField) => {
   return Array.isArray(field.accessor) || field.multiple
-    ? `accessorKey: "${field.key}"`
+    ? `accessorKey: ${escapeStringLiteral(field.key)}`
     : field.accessor
-      ? `accessorKey: "${dotAccessor(field.key, undefined, field.accessor)}"`
-      : `accessorKey: "${field.key}"`;
+      ? `accessorKey: ${escapeStringLiteral(
+          dotAccessor(field.key, undefined, field.accessor),
+        )}`
+      : `accessorKey: ${escapeStringLiteral(field.key)}`;
 };

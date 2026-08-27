@@ -25,6 +25,7 @@ import {
   getVariableName,
   getMetaProps,
   deepHasKey,
+  escapeStringLiteral,
 } from "../../utilities";
 
 import { ErrorComponent } from "./error";
@@ -107,7 +108,7 @@ export const renderer = ({
                   query: { isLoading: ${getVariableName(field.key, "IsLoading")} },
                 } =
                 useMany({
-                    resource: "${field.resource.name}",
+                    resource: ${escapeStringLiteral(field.resource.name)},
                     ids: ${idsString},
                     queryOptions: {
                         enabled: !!${recordName},
@@ -138,9 +139,9 @@ export const renderer = ({
       const loadingCondition = `${variableIsLoading} ? <>Loading...</> : `;
 
       const dataIndex = field.multiple
-        ? `dataIndex="${field.key}"`
-        : `dataIndex={["${field.key}", ${
-            field.accessor ? `"${field.accessor}"` : ""
+        ? `dataIndex={${escapeStringLiteral(field.key)}}`
+        : `dataIndex={[${escapeStringLiteral(field.key)}, ${
+            field.accessor ? escapeStringLiteral(`${field.accessor}`) : ""
           }]}`;
 
       const title = `title=${translatePrettyString({
@@ -240,9 +241,9 @@ export const renderer = ({
 
       const dataIndex =
         Array.isArray(field.accessor) || field.multiple
-          ? `dataIndex="${field.key}"`
-          : `dataIndex={["${field.key}", ${
-              field.accessor ? `"${field.accessor}"` : ""
+          ? `dataIndex={${escapeStringLiteral(field.key)}}`
+          : `dataIndex={[${escapeStringLiteral(field.key)}, ${
+              field.accessor ? escapeStringLiteral(`${field.accessor}`) : ""
             }]}`;
 
       const title = `title=${translatePrettyString({
@@ -278,9 +279,9 @@ export const renderer = ({
       );
       const dataIndex =
         Array.isArray(field.accessor) || field.multiple
-          ? `dataIndex="${field.key}"`
-          : `dataIndex={["${field.key}", ${
-              field.accessor ? `"${field.accessor}"` : ""
+          ? `dataIndex={${escapeStringLiteral(field.key)}}`
+          : `dataIndex={[${escapeStringLiteral(field.key)}, ${
+              field.accessor ? escapeStringLiteral(`${field.accessor}`) : ""
             }]}`;
 
       const title = `title=${translatePrettyString({
@@ -317,9 +318,9 @@ export const renderer = ({
 
       const dataIndex =
         Array.isArray(field.accessor) || field.multiple
-          ? `dataIndex="${field.key}"`
-          : `dataIndex={["${field.key}", ${
-              field.accessor ? `"${field.accessor}"` : ""
+          ? `dataIndex={${escapeStringLiteral(field.key)}}`
+          : `dataIndex={[${escapeStringLiteral(field.key)}, ${
+              field.accessor ? escapeStringLiteral(`${field.accessor}`) : ""
             }]}`;
 
       const title = `title=${translatePrettyString({
@@ -353,9 +354,9 @@ export const renderer = ({
 
       const dataIndex =
         Array.isArray(field.accessor) || field.multiple
-          ? `dataIndex="${field.key}"`
-          : `dataIndex={["${field.key}", ${
-              field.accessor ? `"${field.accessor}"` : ""
+          ? `dataIndex={${escapeStringLiteral(field.key)}}`
+          : `dataIndex={[${escapeStringLiteral(field.key)}, ${
+              field.accessor ? escapeStringLiteral(`${field.accessor}`) : ""
             }]}`;
 
       const title = `title=${translatePrettyString({
@@ -390,9 +391,9 @@ export const renderer = ({
 
       const dataIndex =
         Array.isArray(field.accessor) || field.multiple
-          ? `dataIndex="${field.key}"`
-          : `dataIndex={["${field.key}", ${
-              field.accessor ? `"${field.accessor}"` : ""
+          ? `dataIndex={${escapeStringLiteral(field.key)}}`
+          : `dataIndex={[${escapeStringLiteral(field.key)}, ${
+              field.accessor ? escapeStringLiteral(`${field.accessor}`) : ""
             }]}`;
 
       const title = `title=${translatePrettyString({
@@ -426,10 +427,12 @@ export const renderer = ({
 
       const dataIndex =
         Array.isArray(field.accessor) || field.multiple
-          ? `dataIndex="${field.key}"`
+          ? `dataIndex={${escapeStringLiteral(field.key)}}`
           : field.accessor
-            ? `dataIndex={["${field.key}", "${field.accessor}"]}`
-            : `dataIndex="${field.key}"`;
+            ? `dataIndex={[${escapeStringLiteral(
+                field.key,
+              )}, ${escapeStringLiteral(field.accessor)}]}`
+            : `dataIndex={${escapeStringLiteral(field.key)}}`;
 
       const title = `title=${translatePrettyString({
         resource,
@@ -460,8 +463,10 @@ export const renderer = ({
     if (field && (field.type === "text" || field.type === "number")) {
       const dataIndex =
         field.accessor && !Array.isArray(field.accessor) && !field.multiple
-          ? `dataIndex={["${field.key}", "${field.accessor}"]}`
-          : `dataIndex="${field.key}"`;
+          ? `dataIndex={[${escapeStringLiteral(
+              field.key,
+            )}, ${escapeStringLiteral(field.accessor)}]}`
+          : `dataIndex={${escapeStringLiteral(field.key)}}`;
 
       const title = `title=${translatePrettyString({
         resource,

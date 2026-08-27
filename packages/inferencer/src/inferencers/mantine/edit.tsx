@@ -24,6 +24,7 @@ import {
   getMetaProps,
   idQuoteWrapper,
   deepHasKey,
+  escapeStringLiteral,
 } from "../../utilities";
 
 import { ErrorComponent } from "./error";
@@ -101,7 +102,7 @@ export const renderer = ({
 
         if (field.multiple && field.accessor) {
           effect = `React.useEffect(() => {
-                        setFieldValue("${field.key}", ${val});
+                        setFieldValue(${escapeStringLiteral(field.key)}, ${val});
                     }, [${recordName}]);`;
         }
 
@@ -111,7 +112,7 @@ export const renderer = ({
                   "SelectProps",
                 )} } =
                 useSelect({
-                    resource: "${field.resource.name}",
+                    resource: ${escapeStringLiteral(field.resource.name)},
                     defaultValue: ${val},
                     ${getOptionLabel(field)}
                     ${getMetaProps(

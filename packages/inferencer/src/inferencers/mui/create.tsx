@@ -24,6 +24,7 @@ import {
   translatePrettyString,
   getMetaProps,
   deepHasKey,
+  escapeStringLiteral,
 } from "../../utilities";
 
 import { ErrorComponent } from "./error";
@@ -84,7 +85,7 @@ export const renderer = ({
                   "AutocompleteProps",
                 )} } =
                 useAutocomplete({
-                    resource: "${field.resource.name}",
+                    resource: ${escapeStringLiteral(field.resource.name)},
                     ${getMetaProps(
                       field?.resource?.identifier ?? field?.resource?.name,
                       meta,
