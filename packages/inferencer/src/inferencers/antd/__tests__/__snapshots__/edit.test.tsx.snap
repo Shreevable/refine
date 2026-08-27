@@ -4087,28 +4087,28 @@ exports[`AntdEditInferencer > should match the snapshot 1`] = `
                 name
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                content
+                "content"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -7595,28 +7595,28 @@ exports[`AntdEditInferencer > should match the snapshot 1`] = `
                 name
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                image
+                "image"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"

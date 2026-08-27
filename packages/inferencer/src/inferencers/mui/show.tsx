@@ -25,6 +25,7 @@ import {
   getMetaProps,
   idQuoteWrapper,
   deepHasKey,
+  escapeStringLiteral,
 } from "../../utilities";
 
 import { ErrorComponent } from "./error";
@@ -102,7 +103,7 @@ export const renderer = ({
                   query: { isLoading: ${getVariableName(field.key, "IsLoading")} },
                 } =
                 useMany({
-                    resource: "${field.resource.name}",
+                    resource: ${escapeStringLiteral(field.resource.name)},
                     ids: ${ids} || [],
                     queryOptions: {
                         enabled: !!${recordName} && !!${ids}?.length,
@@ -127,7 +128,7 @@ export const renderer = ({
                   "IsLoading",
                 )} }}  =
                 useOne({
-                    resource: "${field.resource.name}",
+                    resource: ${escapeStringLiteral(field.resource.name)},
                     id: ${accessor(
                       recordName,
                       field.key,
@@ -194,7 +195,7 @@ export const renderer = ({
                             field.relationInfer.accessor,
                           );
                           return `
-                                        {record?.${field.key}?.length ? <Stack direction="row" spacing={1}>
+                                        {${accessor(recordName, field.key)}?.length ? <Stack direction="row" spacing={1}>
                                             {${variableName}?.data?.map((${mapItemName}: any) => (
                                                 <TagField key={${val}} value={${val}} />
                                             ))}
@@ -266,7 +267,11 @@ export const renderer = ({
                               ' + " " + ',
                             )}}`;
                           }
-                          return `{${variableName}?.${field.relationInfer.accessor}}`;
+                          return `{${accessor(
+                            `${variableName}`,
+                            undefined,
+                            field.relationInfer.accessor,
+                          )}}`;
                         }
                         const cannotRender =
                           field?.relationInfer?.type === "object" &&

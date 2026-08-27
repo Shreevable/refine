@@ -8,6 +8,7 @@ import {
   accessor,
   printImports,
   dotAccessor,
+  getAccessorKey,
   noOp,
   getVariableName,
   translatePrettyString,
@@ -15,6 +16,7 @@ import {
   translateActionTitle,
   getMetaProps,
   deepHasKey,
+  escapeStringLiteral,
 } from "../../utilities";
 
 import { ErrorComponent } from "./error";
@@ -27,14 +29,6 @@ import type {
   ImportElement,
   RendererContext,
 } from "../../types";
-
-const getAccessorKey = (field: InferField) => {
-  return Array.isArray(field.accessor) || field.multiple
-    ? `accessorKey: "${field.key}"`
-    : field.accessor
-      ? `accessorKey: "${dotAccessor(field.key, undefined, field.accessor)}"`
-      : `accessorKey: "${field.key}"`;
-};
 
 /**
  * a renderer function for list page with unstyled html elements
@@ -102,7 +96,7 @@ export const renderer = ({
         return `
                 const { result: ${getVariableName(field.key, "Data")} } =
                 useMany({
-                    resource: "${field.resource.name}",
+                    resource: ${escapeStringLiteral(field.resource.name)},
                     ids: ${idsString},
                     queryOptions: {
                         enabled: !!${recordName},
@@ -136,7 +130,7 @@ export const renderer = ({
         return undefined;
       }
 
-      const id = `id: "${field.key}"`;
+      const id = `id: ${escapeStringLiteral(field.key)}`;
       const header = `header: ${translatePrettyString({
         resource,
         field,
@@ -275,7 +269,7 @@ export const renderer = ({
 
   const imageFields = (field: InferField) => {
     if (field.type === "image") {
-      const id = `id: "${field.key}"`;
+      const id = `id: ${escapeStringLiteral(field.key)}`;
       const accessorKey = getAccessorKey(field);
       const header = `header: ${translatePrettyString({
         resource,
@@ -337,7 +331,7 @@ export const renderer = ({
 
   const emailFields = (field: InferField) => {
     if (field.type === "email") {
-      const id = `id: "${field.key}"`;
+      const id = `id: ${escapeStringLiteral(field.key)}`;
       const accessorKey = getAccessorKey(field);
       const header = `header: ${translatePrettyString({
         resource,
@@ -398,7 +392,7 @@ export const renderer = ({
 
   const urlFields = (field: InferField) => {
     if (field.type === "url") {
-      const id = `id: "${field.key}"`;
+      const id = `id: ${escapeStringLiteral(field.key)}`;
       const accessorKey = getAccessorKey(field);
       const header = `header: ${translatePrettyString({
         resource,
@@ -459,7 +453,7 @@ export const renderer = ({
 
   const booleanFields = (field: InferField) => {
     if (field?.type === "boolean") {
-      const id = `id: "${field.key}"`;
+      const id = `id: ${escapeStringLiteral(field.key)}`;
       const accessorKey = getAccessorKey(field);
       const header = `header: ${translatePrettyString({
         resource,
@@ -514,7 +508,7 @@ export const renderer = ({
 
   const dateFields = (field: InferField) => {
     if (field.type === "date") {
-      const id = `id: "${field.key}"`;
+      const id = `id: ${escapeStringLiteral(field.key)}`;
       const accessorKey = getAccessorKey(field);
       const header = `header: ${translatePrettyString({
         resource,
@@ -573,7 +567,7 @@ export const renderer = ({
         field.type === "number" ||
         field.type === "richtext")
     ) {
-      const id = `id: "${field.key}"`;
+      const id = `id: ${escapeStringLiteral(field.key)}`;
       const accessorKey = getAccessorKey(field);
       const header = `header: ${translatePrettyString({
         resource,

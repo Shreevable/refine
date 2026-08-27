@@ -3098,28 +3098,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                id
+                "id"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -3207,28 +3207,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                title
+                "title"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -3316,28 +3316,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                slug
+                "slug"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -3434,28 +3434,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                content
+                "content"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -3828,28 +3828,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                hit
+                "hit"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -4504,28 +4504,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                status
+                "status"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -4613,28 +4613,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                status_color
+                "status_color"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -5307,8 +5307,29 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
               <span
                 class="token plain-text"
               >
-                                    dataIndex="image"
+                                    dataIndex=
               </span>
+              <span
+                class="token punctuation"
+                style="color: rgb(212, 212, 212);"
+              >
+                {
+              </span>
+              <span
+                class="token string"
+                style="color: rgb(206, 145, 120);"
+              >
+                "image"
+              </span>
+              <span
+                class="token punctuation"
+                style="color: rgb(212, 212, 212);"
+              >
+                }
+              </span>
+              <span
+                class="token plain-text"
+              />
             </div>
             <div
               class="token-line"
@@ -5887,28 +5908,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                tags
+                "tags"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"
@@ -6775,28 +6796,28 @@ exports[`AntdListInferencer > should match the snapshot 1`] = `
                 dataIndex
               </span>
               <span
-                class="token tag attr-value punctuation attr-equals"
+                class="token tag script language-javascript script-punctuation punctuation"
                 style="color: rgb(212, 212, 212);"
               >
                 =
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                {
               </span>
               <span
-                class="token tag attr-value"
+                class="token tag script language-javascript string"
                 style="color: rgb(206, 145, 120);"
               >
-                language
+                "language"
               </span>
               <span
-                class="token tag attr-value punctuation"
+                class="token tag script language-javascript punctuation"
                 style="color: rgb(212, 212, 212);"
               >
-                "
+                }
               </span>
               <span
                 class="token tag"

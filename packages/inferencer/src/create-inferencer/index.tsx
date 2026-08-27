@@ -17,7 +17,12 @@ import { LiveComponent } from "../components";
 import { useInferFetch } from "../use-infer-fetch";
 import { useRelationFetch } from "../use-relation-fetch";
 
-import { prepareLiveCode, componentName, removeHiddenCode } from "../utilities";
+import {
+  prepareLiveCode,
+  componentName,
+  removeHiddenCode,
+  isSafeFieldKey,
+} from "../utilities";
 
 /**
  * CreateInferencer is a function that creates a Inferencer component.
@@ -116,6 +121,7 @@ export const createInferencer: CreateInferencer = ({
 
     const inferSingleRecord = (record: Record<string, unknown>) => {
       const inferred = Object.keys(record)
+        .filter(isSafeFieldKey)
         .map((key) => {
           const value = record[key];
 
@@ -138,6 +144,7 @@ export const createInferencer: CreateInferencer = ({
 
       const allUniqueKeys = records
         .flatMap((record) => Object.keys(record))
+        .filter(isSafeFieldKey)
         .filter((key, index, self) => self.indexOf(key) === index);
 
       const mostCommonRecord: Record<string, unknown> = {};
@@ -196,6 +203,7 @@ export const createInferencer: CreateInferencer = ({
       }
       if (record) {
         const inferred = Object.keys(record)
+          .filter(isSafeFieldKey)
           .map((key) => {
             const value = record[key];
 

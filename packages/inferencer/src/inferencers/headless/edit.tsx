@@ -18,6 +18,7 @@ import {
   getMetaProps,
   idQuoteWrapper,
   deepHasKey,
+  escapeStringLiteral,
 } from "../../utilities";
 
 import { ErrorComponent } from "./error";
@@ -92,7 +93,7 @@ export const renderer = ({
         return `
                 const { options: ${getVariableName(field.key, "Options")} } =
                 useSelect({
-                    resource: "${field.resource.name}",
+                    resource: ${escapeStringLiteral(field.resource.name)},
                     defaultValue: ${val},
                     ${getOptionLabel(field)}
                     ${getMetaProps(

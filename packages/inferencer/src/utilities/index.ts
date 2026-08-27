@@ -48,3 +48,6 @@ export { getMetaProps } from "./get-meta-props";
 export { idQuoteWrapper } from "./id-quote-wrapper";
 
 export { deepHasKey } from "./deep-has-key";
+
+export { isSafeFieldKey } from "./is-safe-field-key";
+export { escapeStringLiteral } from "./escape-string-literal";

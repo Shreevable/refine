@@ -1,5 +1,6 @@
 import type { IResourceItem } from "@refinedev/core";
 import { prettyString } from "../pretty-string";
+import { escapeStringLiteral } from "../escape-string-literal";
 import type { InferField } from "../../types";
 
 export const translatePrettyString = (payload: {
@@ -12,7 +13,10 @@ export const translatePrettyString = (payload: {
   const { resource, field, i18n } = payload;
 
   if (i18n) {
-    const translate = `translate("${resource.name}.fields.${field.key}")`;
+    const translationKey = escapeStringLiteral(
+      `${resource.name}.fields.${field.key}`,
+    );
+    const translate = `translate(${translationKey})`;
 
     if (payload.noBraces) {
       return `${translate}`;
@@ -25,5 +29,5 @@ export const translatePrettyString = (payload: {
     return prettedString;
   }
 
-  return `"${prettedString}"`;
+  return escapeStringLiteral(prettedString);
 };
